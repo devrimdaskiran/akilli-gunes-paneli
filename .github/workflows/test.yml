@@ -1,0 +1,17 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Takip mantığı (sanal güneş)
+        run: g++ -std=c++11 -Wall -Wextra -Werror -o /tmp/t test/test_takip.cpp && /tmp/t
+      - name: Arduino Uno derlemesi
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          sketch-paths: "- gunes_takip"
+          libraries: "- name: Servo"
